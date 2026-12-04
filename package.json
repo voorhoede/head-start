@@ -73,7 +73,7 @@
     "get-video-id": "^4.2.0",
     "github-slugger": "^2.0.0",
     "hast-util-from-html": "^2.1.0",
-    "hast-util-select": "^6.0.4",
+    "hast-util-select": "^6.0.5",
     "hast-util-to-html": "^9.0.7",
     "hast-util-to-string": "^3.0.1",
     "hls.js": "^1.7.3",
