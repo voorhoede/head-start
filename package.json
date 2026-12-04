@@ -125,7 +125,7 @@
     "plop": "^4.0.5",
     "proper-tags": "^2.0.2",
     "rehype-stringify": "^10.0.1",
-    "robots-parser": "^3.0.1",
+    "robots-parser": "^3.1.2",
     "sonda": "^0.14.0",
     "svg-sprite": "^2.0.2",
     "typescript": "^6.0.3",
