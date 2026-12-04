@@ -1,12 +1,14 @@
 import { Client } from '@datocms/cli/lib/cma-client-node';
 
 export default async function (client: Client) {
+  const page = await client.itemTypes.find('page');
+
   console.log('Creating new fields/fieldsets');
 
   console.log(
     'Create Boolean field "Has Table of Contents" (`has_table_of_contents`) in model "\uD83D\uDCD1 Page" (`page`)',
   );
-  await client.fields.create('LjXdkuCdQxCFT4hv8_ayew', {
+  await client.fields.create(page.id, {
     id: 'O1GwGpnqTO2dtee2OIhKyQ',
     label: 'Has Table of Contents',
     field_type: 'boolean',

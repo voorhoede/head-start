@@ -1,6 +1,12 @@
 import { Client } from '@datocms/cli/lib/cma-client-node';
 
 export default async function (client: Client) {
+  const home = await client.itemTypes.find('home_page');
+  const page = await client.itemTypes.find('page');
+
+  console.log('Update environment\'s settings');
+  await client.site.update({ locales: ['en', 'nl'] });
+
   console.log('Create new models/block models');
 
   console.log(
@@ -95,8 +101,8 @@ export default async function (client: Client) {
         on_reference_delete_strategy: 'delete_references',
         item_types: [
           'GjWw8t-hTFaYYWyc53FeIg',
-          'LjXdkuCdQxCFT4hv8_ayew',
-          'X_tZn3TxQY28ltSyjZUGHQ',
+          page.id,
+          home.id,
         ],
       },
     },
@@ -127,8 +133,8 @@ export default async function (client: Client) {
         on_reference_delete_strategy: 'delete_references',
         item_types: [
           'GjWw8t-hTFaYYWyc53FeIg',
-          'LjXdkuCdQxCFT4hv8_ayew',
-          'X_tZn3TxQY28ltSyjZUGHQ',
+          page.id,
+          home.id,
         ],
       },
     },
