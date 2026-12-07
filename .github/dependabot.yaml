@@ -27,3 +27,9 @@ updates:
         patterns: ["astro", "@astrojs/*"]
       datocms:
         patterns: ["@datocms/*", "datocms-*"]
+      workbox:
+        patterns: ["workbox-*"]
+      unified:
+        patterns: ["unified", "remark-*", "rehype-*", "hast-util-*", "unist-util-*", "mdast-util-*"]
+      nanostores:
+        patterns: ["nanostores", "@nanostores/*"]
