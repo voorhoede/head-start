@@ -50,14 +50,14 @@ Run everything from the repo root:
 | `npm run build` | Runs `prep` (clean, download CMS data, generate types, build icon sprite) then `astro build`. |
 | `npm run preview` | Serve the built `dist/` with `wrangler dev` (closest to production). |
 | `npm run deploy` | Deploy to Cloudflare Workers with `wrangler deploy`. |
-| `npm run lint` | Runs `astro check` + ESLint + `html-validate` over `dist/`. `lint:html` requires a build first. |
+| `npm run lint` | Runs `tsc` type-check + ESLint + `html-validate` over `dist/`. `lint:html` requires a build first. |
 | `npm run test` / `npm run test:unit` | Vitest unit tests (`*.test.ts`). Depends on `prep`. |
 | `npm run analyze` | Build with Sonda bundle analyzer (writes to `reports/`). |
 | `npm run create[:block\|:component\|:page\|:api]` | Scaffold new files via Plop; prefer this over hand-creating boilerplate. |
 | `npm run cms:*` | DatoCMS environment & migration management (see [`docs/migrations.md`](./docs/migrations.md)). These hit the live CMS — use a non-primary environment. |
 
 Notes:
-- `astro check` and `lint:eslint` are the fast feedback loop; `lint:html` needs `npm run build` first or it has nothing to validate.
+- `lint:eslint` and `lint:types` (`tsc` with Astro's content mapper) are the fast feedback loop; `lint:html` needs `npm run build` first or it has nothing to validate.
 - Dev port `4323` is intentional (see [astro.config.ts](./astro.config.ts)), not the Astro default `4321`.
 - Tests currently cover a subset of the codebase; add a `*.test.ts` next to the code you change when practical.
 
@@ -88,7 +88,7 @@ Enforced by [eslint.config.mjs](./eslint.config.mjs) — run `npm run lint:eslin
 - `DATOCMS_API_TOKEN` has full CMS write access; scripts in [`scripts/`](./scripts/) use it. Avoid invoking them against the primary DatoCMS environment unless explicitly asked.
 - `HEAD_START_PREVIEW_SECRET` gates preview mode; rotate it if leaked. See [`docs/preview-mode.md`](./docs/preview-mode.md) and the [preview-ssr-branch decision](./docs/decision-log/2023-11-18-preview-ssr-branch.md).
 - All user-facing output must remain XSS-safe — prefer Astro's default escaping and the structured-text renderer over `set:html` unless content is already sanitised CMS output.
-- Don't disable ESLint rules, the a11y plugin, or `astro check` to get a build through. Fix the underlying issue.
+- Don't disable ESLint rules, the a11y plugin, or the `tsc` type check to get a build through. Fix the underlying issue.
 
 ## Guardrails
 
@@ -106,7 +106,7 @@ Never run these without explicit, in-context confirmation from the user (a prior
 - Rotating, printing, or committing secrets from `.env`, `.dev.vars`, or `wrangler` — even redacted.
 - Touching Cloudflare Pages settings, deploy hooks, DNS, or repository secrets.
 - `npm install <new-dep>` for a runtime dependency, a UI framework, or a styling system — these cut against the [project philosophy](./README.md#philosophy). Dev-only tooling with a clear justification is fine to propose, but confirm before installing.
-- `--no-verify` on commits, disabling ESLint/`astro check`, or editing generated files to bypass errors (see [Code style](#code-style)).
+- `--no-verify` on commits, disabling ESLint/the type check, or editing generated files to bypass errors (see [Code style](#code-style)).
 
 Prefer reversible alternatives: work on a feature branch, use a scratch DatoCMS environment, stage changes before deleting, and keep commits small.
 
@@ -115,7 +115,7 @@ Prefer reversible alternatives: work on a feature branch, use a scratch DatoCMS 
 If you find yourself repeating the same action, stop and re-plan instead of retrying harder:
 
 - **Three-strike rule.** If the same command, edit, or search fails or produces the same result three times, stop. Summarise what you tried and ask the user — don't escalate (e.g. from `rm` to `rm -rf`, or from a targeted fix to a rewrite) to force progress.
-- **Don't fight the tooling.** If `astro check`, ESLint, or `html-validate` keeps flagging the same issue, read the rule and fix the root cause. Do not add `// eslint-disable`, `@ts-ignore`, or `set:html` just to get green.
+- **Don't fight the tooling.** If `tsc`, ESLint, or `html-validate` keeps flagging the same issue, read the rule and fix the root cause. Do not add `// eslint-disable`, `@ts-ignore`, or `set:html` just to get green.
 - **Don't re-run long tasks speculatively.** `npm run build`, `npm run prep`, and `cms:*` scripts are slow and hit the network/CMS. Run them once, read the output, then act — don't loop builds waiting for a different result.
 - **Watchers are already running in `dev`.** Don't spawn parallel `astro dev`, `graphql-codegen`, or `chokidar` processes; `npm run dev` covers them via `run-p`.
 - **Bounded searches.** Prefer `grep_search` / `file_search` with specific patterns over repeated `semantic_search` passes once you have enough context to act.

@@ -58,9 +58,9 @@ jobs:
       - name: Lint all code files
         run: npm run lint:eslint -- --max-warnings 0
 
-      # astro check finds more errors, but is slower, so run it last
-      - name: Lint Astro files
-        run: npm run lint:astro -- --minimumSeverity warning
+      # tsc type-checks the whole project, run it after eslint
+      - name: Type-check project
+        run: npm run lint:types
 
   validate-html:
     runs-on: ubuntu-latest

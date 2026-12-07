@@ -20,7 +20,7 @@ updates:
       graphql-codegen:
         patterns: ["@graphql-codegen/*"]
       typescript:
-        patterns: ["typescript", "typescript-eslint", "@astrojs/check", "@astrojs/ts-plugin"]
+        patterns: ["typescript", "@typescript/native", "typescript-eslint", "@astrojs/ts-content-mapper", "@astrojs/ts-plugin"]
       eslint:
         patterns: ["*eslint*"]
       astro:
