@@ -58,8 +58,7 @@ jobs:
       - name: Lint all code files
         run: npm run lint:eslint -- --max-warnings 0
 
-      # tsc type-checks the whole project, run it after eslint
-      - name: Type-check project
+      - name: Type check project
         run: npm run lint:types
 
   validate-html:
