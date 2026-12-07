@@ -19,11 +19,11 @@ updates:
     groups:
       graphql-codegen:
         patterns: ["@graphql-codegen/*"]
-      typescript-toolchain:
+      typescript:
         patterns: ["typescript", "typescript-eslint", "@astrojs/check", "@astrojs/ts-plugin"]
-      eslint-stack:
+      eslint:
         patterns: ["*eslint*"]
-      astro-platform:
+      astro:
         patterns: ["astro", "@astrojs/*"]
       datocms:
         patterns: ["@datocms/*", "datocms-*"]
