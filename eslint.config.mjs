@@ -33,9 +33,6 @@ export default defineConfig([
       '@stylistic/indent': ['warn', 2],
       '@stylistic/quotes': ['warn', 'single'],
       '@stylistic/semi': ['warn', 'always'],
-      // Replaces deprecated object-curly-spacing (removed in a future @stylistic major).
-      // Scoped to curly brackets: default single-line spacing 'always' for '{}',
-      // other brackets are off, matching the old rule's scope.
       '@stylistic/list-style': ['warn', {
         overrides: {
           '()': 'off',
