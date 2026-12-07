@@ -104,7 +104,6 @@ export default async function (client: Client) {
 
   console.log('Manage menu items');
 
-  console.log('Delete menu item "Schema migration"');
   const menuItems = await client.menuItems.list();
   const translationMenuItem = menuItems.find(item => item.label === '\uD83C\uDF10 Translation'),
     pagesMenuItem = menuItems.find(item => item.label === '\uD83D\uDCD1 Pages'),
