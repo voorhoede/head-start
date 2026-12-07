@@ -33,7 +33,13 @@ export default defineConfig([
       '@stylistic/indent': ['warn', 2],
       '@stylistic/quotes': ['warn', 'single'],
       '@stylistic/semi': ['warn', 'always'],
-      '@stylistic/object-curly-spacing': ['warn', 'always'],
+      '@stylistic/list-style': ['warn', {
+        overrides: {
+          '()': 'off',
+          '[]': 'off',
+          '<>': 'off',
+        },
+      }],
       'no-unused-vars': [
         'warn',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
