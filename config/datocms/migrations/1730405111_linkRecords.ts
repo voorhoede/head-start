@@ -104,37 +104,27 @@ export default async function (client: Client) {
 
   console.log('Manage menu items');
 
-  console.log('Delete menu item "Schema migration"');
   const menuItems = await client.menuItems.list();
-  const schemaMigrationMenuItem = menuItems.find(item => item.label === 'Schema migration'),
-    translationMenuItem = menuItems.find(item => item.label === '\uD83C\uDF10 Translation'),
+  const translationMenuItem = menuItems.find(item => item.label === '\uD83C\uDF10 Translation'),
     pagesMenuItem = menuItems.find(item => item.label === '\uD83D\uDCD1 Pages'),
     homeMenuItem = menuItems.find(item => item.label === '\uD83C\uDFE0 Home'),
     notFoundMenuItem = menuItems.find(item => item.label === '\uD83E\uDD37 404 Page');
 
   if (
-    !schemaMigrationMenuItem ||
     !translationMenuItem ||
     !pagesMenuItem ||
     !homeMenuItem ||
     !notFoundMenuItem
   )
     throw new Error(`Expected menu items to consist of: [
-    "Schema Migration", 
-    "Translation", 
-    "Pages", 
-    "Home", 
-    "404 Page", 
-    "Redirect Rules", 
-    "Image Block", 
-    "Table Block", and 
-    "Video Embed Block",
+    "\uD83C\uDF10 Translation'", 
+    "\uD83D\uDCD1 Pages", 
+    "\uD83C\uDFE0 Home", 
+    "\uD83E\uDD37 404 Page", 
     ] but received: [
     ${menuItems.map(item => `    "${item.label}"`).join(',\n')}
     ]`);
-
-  await client.menuItems.destroy(schemaMigrationMenuItem.id);
-
+  
   console.log('Update menu item "\uD83C\uDF10 Translations"');
   await client.menuItems.update(translationMenuItem.id, {
     label: '\uD83C\uDF10 Translations',
