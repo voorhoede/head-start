@@ -1,11 +1,11 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "~/*": ["./src/*"],
       "~root/*": ["./*"]
     },
+    "types": ["node"],
     "verbatimModuleSyntax": true,
     "plugins": [
       {
@@ -13,6 +13,12 @@
       }
     ]
   },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ],
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", "node_modules", "config/datocms/migrations"]
 }
