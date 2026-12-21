@@ -111,7 +111,7 @@
     "@types/accept-language-parser": "^1.5.6",
     "@types/dotenv-safe": "^9.1.0",
     "@types/jsdom": "^30.0.0",
-    "@typescript/native": "npm:typescript@^7.1.1-rc",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "chokidar-cli": "^3.0.0",
     "dotenv-safe": "^9.1.0",
     "eslint": "^10.16.0",
