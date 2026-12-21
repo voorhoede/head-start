@@ -13,7 +13,6 @@ const record: PageRouteFragment = {
   __typename: 'PageRecord',
   id: '123',
   title: 'Example Page',
-  slug: 'example-page',
   _allSlugLocales: mockLocales.map(
     (locale) => ({ locale, value: pageSlugs[locale] })
   ),
