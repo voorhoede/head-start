@@ -4,7 +4,7 @@ import { recordToWebsiteRoute } from '~/lib/datocms/recordInfo';
 
 export const prerender = false;
 
-const ALLOWED_ORIGIN = /^https:\/\/[a-z0-9-]+\.admin\.datocms\.com$/;
+const ALLOWED_ORIGIN = /^https:\/\/[a-z-\d]+(\.[a-z\d-]+)*\.datocms\.com$/;
 
 function corsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get('Origin') ?? '';
