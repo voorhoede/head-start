@@ -38,7 +38,6 @@ const pageRecord: PageRouteFragment = {
   __typename: 'PageRecord',
   id: '123',
   title: 'Example Page',
-  slug: 'example-page',
   _allSlugLocales: [{ locale: 'en' as SiteLocale, value: 'example-page' }],
   parentPage: null,
 };
@@ -79,13 +78,11 @@ describe('getPageHref', () => {
     __typename: 'PageRecord',
     id: '123',
     title: 'Nested Page',
-    slug: 'nested-page',
     _allSlugLocales: [{ locale, value: 'nested-page' }],
     parentPage: {
       __typename: 'PageRecord',
       id: '456',
       title: 'Parent Page',
-      slug: 'parent-page',
       _allSlugLocales: [{ locale, value: 'parent-page' }],
       parentPage: null,
     },

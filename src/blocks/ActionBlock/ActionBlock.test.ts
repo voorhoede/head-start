@@ -18,7 +18,6 @@ const createInternalLinkFragment = (title: string, slug: string, style: string) 
     '__typename': 'PageRecord',
     'id': `${slug}-456`,
     'title': title, // not neccessarily the same as title of the link record, but works for simplicity
-    'slug': slug,   // not neccessarily the same as  slug of the link record, but works for simplicity
     '_allSlugLocales': locales.map(locale => ({ locale: locale as SiteLocale, value: slug })),
     'parentPage': null
   }
